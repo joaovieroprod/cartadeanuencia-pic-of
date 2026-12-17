@@ -45,7 +45,7 @@ label.bad input,label.bad select{border-color:var(--er)}.msg{color:var(--er);fon
 <label id="l-nome">Nome completo<input id="nome" autocomplete="name" placeholder="Como no RG"><span class="msg">Informe o nome completo.</span></label>
 <label id="l-prof">Profissão<input id="prof" value="Músico"><span class="msg">Informe a profissão.</span></label>
 <div class="row"><label id="l-cpf" class="w2">CPF<input id="cpf" inputmode="numeric" placeholder="000.000.000-00" maxlength="14"><span class="msg">CPF inválido.</span></label>
-<label id="l-rg" class="w2">RG<input id="rg" placeholder="Número do RG"><span class="msg">Informe o RG.</span></label>
+<label id="l-rg" class="w2">RG<input id="rg" inputmode="text" placeholder="00.000.000-0" maxlength="12" autocapitalize="characters"><span class="msg">Informe o RG.</span></label>
 <label id="l-org">Órgão expedidor<input id="org" placeholder="SSP" autocapitalize="characters"><span class="msg">Informe o órgão.</span></label>
 <label>UF do órgão<select id="ouf"></select></label></div></div></section>
 <section class="card"><h2>Endereço residencial</h2><div class="fields">
@@ -84,10 +84,11 @@ function sy(){var v=$('ins').value.trim().toLowerCase();[].forEach.call($('chips
 $('privacyToggle').onclick=function(){var panel=$('privacyPanel'),open=panel.hidden;panel.hidden=!open;this.setAttribute('aria-expanded',String(open));};
 $('ins').oninput=sy;
 $('cpf').oninput=function(){var d=dg(this.value).slice(0,11);this.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')};
+$('rg').oninput=function(){var d=this.value.toUpperCase().replace(/[^0-9X]/g,'').slice(0,9);if(d.length>8)this.value=d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5,8)+'-'+d.slice(8);else if(d.length>5)this.value=d.slice(0,2)+'.'+d.slice(2,5)+'.'+d.slice(5);else if(d.length>2)this.value=d.slice(0,2)+'.'+d.slice(2);else this.value=d};
 $('cep').oninput=function(){var d=dg(this.value).slice(0,8);this.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d};
 $('org').oninput=function(){this.value=this.value.toUpperCase().replace(/[^A-ZÀ-Ú0-9 .\-]/g,'')};
 ['nome','cid','icid','loc'].forEach(function(i){$(i).onblur=function(){this.value=tc(this.value)}});
-$('cid').addEventListener('blur',function(){['icid','loc'].forEach(function(i){if(!$(i).value.trim())$(i).value=$('cid').value});$('iuf').value=$('uf').value});
+// Os municípios são independentes: cada campo deve ser preenchido manualmente.
 $('ouf').value='SC';
 document.addEventListener('input',function(e){var l=e.target.closest&&e.target.closest('label');if(l)l.classList.remove('bad')});
 function cpfOk(c){c=dg(c);if(c.length!==11||/^(\d)\1+$/.test(c))return false;for(var t=9;t<11;t++){var s=0;for(var i=0;i<t;i++)s+=+c[i]*(t+1-i);if((s*10)%11%10!==+c[t])return false}return true}
