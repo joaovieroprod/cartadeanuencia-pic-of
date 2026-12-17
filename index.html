@@ -1,6 +1,6 @@
 <!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Carta de anuência PIC</title>
-<meta name="claude:search" content="Formulário para celular que preenche a Carta de Anuência (Anexo V, pessoa jurídica) do edital PIC 0162/2026 do projeto Camerata Filarmônica e gera o PDF igual ao modelo. Guarda um histórico protegido por senha (4 últimos dígitos do CPF).">
+<title>Carta de anuência PIC – Camerata Filarmônica</title>
+<meta name="description" content="Formulário online para preencher e gerar a Carta de Anuência (Anexo V, pessoa jurídica) do PIC nº 0162/2026 – Camerata Filarmônica.">
 <style>
 :root{color-scheme:light;--bg:#f6f7f9;--sf:#fff;--fg:#14181f;--mu:#5b6472;--ln:#d9dde4;--ac:#1f3a8a;--acf:#fff;--er:#b3261e;--ok:#17663a;--okb:#e2f3ea;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f131a;--sf:#181d27;--fg:#eceff4;--mu:#9aa4b4;--ln:#2b3342;--ac:#8fa8f0;--acf:#0d1530;--er:#ff8a80;--ok:#7fd6a2;--okb:#14301f}}
@@ -21,10 +21,24 @@ label.bad input,label.bad select{border-color:var(--er)}.msg{color:var(--er);fon
 .btn{font:600 1rem system-ui;width:100%;min-height:52px;border-radius:12px;border:0;background:var(--ac);color:var(--acf)}.btn.g{background:transparent;color:var(--ac);border:1.5px solid var(--ln);min-height:46px;margin-top:10px}
 .tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tabs .btn{min-height:44px}
 .item{width:100%;text-align:left;font:inherit;color:var(--fg);background:var(--bg);border:1.5px solid var(--ln);border-radius:10px;padding:12px;margin-bottom:8px;display:flex;justify-content:space-between;gap:8px}
+.privacy-toggle{display:inline-flex;align-items:center;gap:7px;margin-top:10px;padding:9px 12px;border:1px solid var(--ln);border-radius:10px;background:var(--sf);color:var(--ac);font:600 .9rem system-ui;cursor:pointer}
+.privacy-panel{margin-top:10px;padding:14px;border:1px solid var(--ln);border-radius:12px;background:var(--sf);font-size:.9rem}
+.privacy-panel p{margin:0 0 9px}.privacy-panel p:last-child{margin-bottom:0}
 .mu{color:var(--mu);font-size:.85rem}.tt{color:var(--ok);font-weight:500;min-height:1.4em;margin:10px 0 0}.done{background:var(--okb);border-color:transparent}.dd{margin:0 0 12px;display:grid;gap:4px;font-size:.92rem;overflow-wrap:anywhere}
 </style></head><body><main>
 <header><h1>Carta de anuência</h1><p class="mu" style="margin:6px 0 0">Anexo V, pessoa jurídica · PIC nº 0162/2026 · Camerata Filarmônica</p></header>
-<div class="tabs"><button class="btn" id="t1" type="button">Gerar carta</button><button class="btn g" id="t2" type="button" style="margin:0">Cartas geradas</button></div>
+<div style="margin:-8px 0 0">
+<p class="mu" style="margin:0">Preencha seus dados para gerar e baixar sua carta em PDF. As informações são processadas neste dispositivo e não ficam disponíveis em um histórico compartilhado.</p>
+<button class="privacy-toggle" id="privacyToggle" type="button" aria-expanded="false" aria-controls="privacyPanel">ⓘ Como seus dados são tratados</button>
+<section class="privacy-panel" id="privacyPanel" hidden>
+<p><strong>Privacidade dos seus dados</strong></p>
+<p>As informações preenchidas — incluindo CPF, RG e endereço — são utilizadas para montar sua Carta de Anuência em PDF.</p>
+<p>O formulário gera o documento diretamente no seu navegador. O código desta página não envia os dados preenchidos para uma base de dados, não cria um histórico compartilhado e não disponibiliza essas informações para consulta por outros músicos.</p>
+<p>Os dados permanecem temporariamente no navegador enquanto você preenche e gera o documento. Ao fechar ou atualizar a página, eles podem ser perdidos. O PDF baixado ficará sob sua responsabilidade no dispositivo.</p>
+<p><strong>Cuidados recomendados:</strong> utilize um dispositivo pessoal, evite computadores compartilhados e guarde o PDF em local seguro. A página utiliza uma biblioteca externa para gerar o PDF, carregada pela internet.</p>
+<p>Embora o formulário não envie os campos preenchidos ao servidor, nenhum serviço online pode garantir risco zero. A segurança também depende do dispositivo, navegador, conexão e serviço de hospedagem.</p>
+</section></div>
+
 
 <form id="f" novalidate><div class="fields" style="gap:16px">
 <section class="card"><h2>Seus dados</h2><div class="fields">
@@ -52,10 +66,7 @@ label.bad input,label.bad select{border-color:var(--er)}.msg{color:var(--er);fon
 <ol style="padding-left:1.2rem;display:grid;gap:8px;margin:0"><li>Baixe o PDF.</li><li>No assinador gov.br, entre com sua conta (nível prata ou ouro), envie o PDF e posicione a assinatura em "Assinatura do Declarante". Ou assine à mão (imprima, assine e escaneie).</li><li>Envie o arquivo assinado ao João.</li></ol>
 <p class="mu">Não cole imagem de assinatura no PDF: o edital não aceita.</p><button class="btn g" id="back" type="button">Voltar e corrigir</button></section>
 
-<section id="hist" class="card" hidden><h2>Cartas geradas</h2><p class="mu" id="hmsg">Toque em uma carta e digite a senha: os 4 últimos dígitos do CPF.</p><div id="list"></div>
-<div id="unl" hidden><p class="dd" id="uinfo"></p><label>Senha (4 últimos dígitos do CPF)<input id="pw" inputmode="numeric" maxlength="4" autocomplete="off"></label><p class="mu" id="perr" style="color:var(--er)"></p>
-<button class="btn" id="open" type="button">Abrir</button><button class="btn g" id="hcl" type="button">Cancelar</button></div>
-<div id="det" hidden><div class="dd" id="dinfo"></div><button class="btn" id="dsave" type="button">Baixar PDF novamente</button><p class="tt" id="dtt"></p><button class="btn g" id="dcl" type="button">Fechar</button></div></section>
+
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -70,6 +81,7 @@ function tc(s){var m=/^(d[aeo]s?|e)$/;return s.toLowerCase().replace(/\s+/g,' ')
 function today(){var t=new Date();return String(t.getDate()).padStart(2,'0')+'/'+String(t.getMonth()+1).padStart(2,'0')+'/'+t.getFullYear()}
 INS.forEach(function(n){var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=n;b.setAttribute('aria-pressed','false');b.onclick=function(){$('ins').value=n;sy()};$('chips').appendChild(b)});
 function sy(){var v=$('ins').value.trim().toLowerCase();[].forEach.call($('chips').children,function(c){c.setAttribute('aria-pressed',String(c.textContent.toLowerCase()===v))})}
+$('privacyToggle').onclick=function(){var panel=$('privacyPanel'),open=panel.hidden;panel.hidden=!open;this.setAttribute('aria-expanded',String(open));};
 $('ins').oninput=sy;
 $('cpf').oninput=function(){var d=dg(this.value).slice(0,11);this.value=d.replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d)/,'$1.$2').replace(/(\d{3})(\d{1,2})$/,'$1-$2')};
 $('cep').oninput=function(){var d=dg(this.value).slice(0,8);this.value=d.length>5?d.slice(0,5)+'-'+d.slice(5):d};
@@ -108,41 +120,20 @@ return o.output('blob')}
 function slug(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')}
 
 /* views */
-var cur=null,dl=null;
-function view(v){$('f').hidden=v!=='f';$('res').hidden=v!=='r';$('hist').hidden=v!=='h';scrollTo({top:0})}
-$('t1').onclick=function(){view('f')};$('t2').onclick=function(){view('h');listen()};
-if(window.claude&&claude.use)claude.use('downloads').then(function(x){dl=x}).catch(function(){});
-function saveFile(name,blob,el){if(!dl){try{var u=URL.createObjectURL(blob);var w=window.open(u,'_blank');el.textContent=w?'PDF aberto em nova aba. Salve a partir dela.':'Não foi possível baixar aqui. Peça o PDF ao João.'}catch(e){el.textContent='Não foi possível baixar aqui. Peça o PDF ao João.'}return}
-dl.save({filename:name,data:blob}).then(function(){el.textContent='PDF salvo.'}).catch(function(e){el.textContent=e&&e.code==='declined'?'Salvamento cancelado.':'Não foi possível salvar.'})}
+var cur=null;
+function view(v){$('f').hidden=v!=='f';$('res').hidden=v!=='r';window.scrollTo({top:0,behavior:'smooth'})}
+function saveFile(name,blob,el){
+ try{
+  var u=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=u;a.download=name;a.style.display='none';document.body.appendChild(a);a.click();a.remove();
+  el.textContent='PDF preparado. Se o download não começar, abra o arquivo pelo menu de compartilhamento do navegador.';
+  setTimeout(function(){URL.revokeObjectURL(u)},60000);
+ }catch(e){el.textContent='Não foi possível baixar automaticamente. Tente novamente em outro navegador.'}
+}
 $('f').onsubmit=function(e){e.preventDefault();if(!validate())return;var d=data();
 try{cur={d:d,b:pdf(d),n:'Carta_de_Anuencia_PJ_'+slug(d.nome)+'.pdf'}}catch(x){$('tt').textContent='Não foi possível gerar o PDF. Recarregue e tente de novo.';view('r');return}
-$('sum').textContent=d.nome+' · '+d.fn+' · '+d.dat;$('tt').textContent='';view('r');keep(d)};
+$('sum').textContent=d.nome+' · '+d.fn+' · '+d.dat;$('tt').textContent='';view('r')};
 $('save').onclick=function(){if(cur)saveFile(cur.n,cur.b,$('tt'))};$('back').onclick=function(){view('f')};
 
-/* histórico: dados cifrados (AES-GCM, chave = senha dos 4 últimos dígitos do CPF) */
-var db=null,sel=null,unsub=null,E=new TextEncoder();
-function b2a(u){var s='';u.forEach(function(c){s+=String.fromCharCode(c)});return btoa(s)}function a2b(s){return Uint8Array.from(atob(s),function(c){return c.charCodeAt(0)})}
-function kd(pw,salt){return crypto.subtle.importKey('raw',E.encode(pw),'PBKDF2',false,['deriveKey']).then(function(m){return crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:100000,hash:'SHA-256'},m,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])})}
-function dbq(){return db?Promise.resolve(db):(window.claude&&claude.use?claude.use('db').then(function(x){db=x;return x}).catch(function(){return null}):Promise.resolve(null))}
-function keep(d){dbq().then(function(h){if(!h)return;var salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),c=dg(d.cpf);
-return kd(c.slice(-4),salt).then(function(k){return crypto.subtle.encrypt({name:'AES-GCM',iv:iv},k,E.encode(JSON.stringify(d)))}).then(function(ct){
-var id='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-return h.collection('cartas').doc(id).set({ini:d.nome.split(' ').filter(function(w){return /^[A-ZÀ-Ú]/.test(w)}).map(function(w){return w[0]}).join('.')+'.',cpfm:'***.'+c.slice(3,6)+'.***-**',dt:Date.now(),salt:b2a(salt),iv:b2a(iv),ct:b2a(new Uint8Array(ct))})}).then(function(){$('tt').textContent='Carta salva no seu histórico (dados protegidos).'})}).catch(function(){})}
-function listen(){if(unsub)return;dbq().then(function(h){if(!h){$('hmsg').textContent='Histórico indisponível neste modo de abertura.';return}
-var t=setTimeout(function(){$('hmsg').textContent='Não foi possível carregar o histórico agora.'},10000);
-unsub=h.collection('cartas').orderBy('dt','desc').limit(50).onSnapshot(function(s){clearTimeout(t);var L=$('list');L.textContent='';if(!s.docs.length)$('hmsg').textContent='Nenhuma carta salva ainda.';
-s.docs.forEach(function(q){var r=q.data(),b=document.createElement('button');b.type='button';b.className='item';var a=document.createElement('span'),c=document.createElement('span');a.textContent=r.ini+'  '+r.cpfm;c.className='mu';c.textContent=new Date(r.dt).toLocaleDateString('pt-BR');b.append(a,c);
-b.onclick=function(){sel={id:q.id,r:r};$('list').hidden=true;$('det').hidden=true;$('unl').hidden=false;$('uinfo').textContent=r.ini+'  '+r.cpfm;$('pw').value='';$('perr').textContent=''};L.appendChild(b)})},function(){clearTimeout(t);$('hmsg').textContent='Não foi possível carregar o histórico.'})})}
-function lockKey(){return 'lk-'+sel.id}
-$('open').onclick=function(){if(!sel)return;var st={};try{st=JSON.parse(localStorage.getItem(lockKey())||'{}')}catch(e){}
-if(st.until&&st.until>Date.now()){$('perr').textContent='Muitas tentativas. Tente de novo em alguns minutos.';return}
-var pw=dg($('pw').value);if(pw.length!==4){$('perr').textContent='Digite os 4 números.';return}
-kd(pw,a2b(sel.r.salt)).then(function(k){return crypto.subtle.decrypt({name:'AES-GCM',iv:a2b(sel.r.iv)},k,a2b(sel.r.ct))}).then(function(b){var d=JSON.parse(new TextDecoder().decode(b));
-try{localStorage.removeItem(lockKey())}catch(e){}
-cur={d:d,b:pdf(d),n:'Carta_de_Anuencia_PJ_'+slug(d.nome)+'.pdf'};$('unl').hidden=true;$('det').hidden=false;$('dtt').textContent='';
-var D=$('dinfo');D.textContent='';[d.nome,d.fn,'CPF '+d.cpf,d.loc+', '+d.dat].forEach(function(t){var p=document.createElement('div');p.textContent=t;D.appendChild(p)})},
-function(){st.n=(st.n||0)+1;if(st.n>=5){st.until=Date.now()+300000;st.n=0}try{localStorage.setItem(lockKey(),JSON.stringify(st))}catch(e){}$('perr').textContent='Senha incorreta.'})};
-function closeH(){sel=null;$('unl').hidden=true;$('det').hidden=true;$('list').hidden=false}
-$('hcl').onclick=closeH;$('dcl').onclick=closeH;$('dsave').onclick=function(){if(cur)saveFile(cur.n,cur.b,$('dtt'))};
 })();
 </script></body></html>
